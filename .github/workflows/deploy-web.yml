@@ -1,0 +1,72 @@
+name: Export Godot 4.7 Web & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7-stable & matching Web Export Templates
+        run: |
+          mkdir -p /tmp/godot ~/.local/share/godot/export_templates/4.7.stable
+          curl -sSL -o /tmp/godot/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
+          unzip -q /tmp/godot/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7-stable_linux.x86_64
+          curl -sSL -o /tmp/godot/templates.tpz https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_export_templates.tpz
+          unzip -q -j /tmp/godot/templates.tpz "templates/web_nothreads_release.zip" "templates/web_nothreads_debug.zip" -d ~/.local/share/godot/export_templates/4.7.stable/
+          rm -f /tmp/godot/godot.zip /tmp/godot/templates.tpz
+
+      - name: Import & Export WebGL2 Release Build
+        run: |
+          mkdir -p build/web
+          /tmp/godot/Godot_v4.7-stable_linux.x86_64 --headless --import --path . || true
+          /tmp/godot/Godot_v4.7-stable_linux.x86_64 --headless --path . --export-release "Web (VibeGames.space)" build/web/index.html
+          ls -la build/web
+
+      - name: Package VibeGames.space ZIP
+        run: |
+          cd build/web
+          zip -r ../../verlorener-bitcoin-vibegames.zip .
+
+      - name: Upload VibeGames.space ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verlorener-bitcoin-vibegames-zip
+          path: verlorener-bitcoin-vibegames.zip
+
+      - name: Publish / Update latest GitHub Release with VibeGames ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete web-latest -y 2>/dev/null || true
+          gh release create web-latest verlorener-bitcoin-vibegames.zip --title "Verlorener Bitcoin — Web Build (VibeGames.space)" --notes "Fertiger Godot 4.7 WebGL2-Build inkl. VibeGames.space SDK (index.html im Root)."
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,7 @@
+.godot/
+.godot_user/
+.godot_user_host/
+.godot_user_client/
+build/
+qa_shots/
+*.zip
