@@ -26,25 +26,25 @@ const COL_CYAN := Color(0.24, 0.86, 0.96)
 # Skill-tree node layout per tab (normalized x,y inside 540x360 graph canvas + parent id)
 const TREE_LAYOUT: Dictionary = {
 	"tools": [
-		{"id": "gloves", "x": 145, "y": 115, "parent": "START", "icon": "🧤"},
-		{"id": "tank", "x": 355, "y": 82, "parent": "gloves", "icon": "🎒"},
-		{"id": "vacuum", "x": 355, "y": 192, "parent": "gloves", "icon": "🌪️"},
-		{"id": "detector", "x": 145, "y": 258, "parent": "START", "icon": "📡"},
-		{"id": "boots", "x": 355, "y": 302, "parent": "detector", "icon": "🥾"},
+		{"id": "gloves", "x": 145, "y": 115, "parent": "START", "icon": "[H]"},
+		{"id": "tank", "x": 355, "y": 82, "parent": "gloves", "icon": "[T]"},
+		{"id": "vacuum", "x": 355, "y": 192, "parent": "gloves", "icon": "[S]"},
+		{"id": "detector", "x": 145, "y": 258, "parent": "START", "icon": "[D]"},
+		{"id": "boots", "x": 355, "y": 302, "parent": "detector", "icon": "[L]"},
 	],
 	"smelter": [
-		{"id": "smelter_value", "x": 165, "y": 95, "parent": "START", "icon": "🪙"},
-		{"id": "smelter_speed", "x": 165, "y": 235, "parent": "START", "icon": "🔥"},
-		{"id": "field_shredder", "x": 385, "y": 165, "parent": "smelter_value", "icon": "⚙️"},
+		{"id": "smelter_value", "x": 165, "y": 95, "parent": "START", "icon": "[$]"},
+		{"id": "smelter_speed", "x": 165, "y": 235, "parent": "START", "icon": "[+]"},
+		{"id": "field_shredder", "x": 385, "y": 165, "parent": "smelter_value", "icon": "[*]"},
 	],
 	"laptop": [
-		{"id": "laptop_cpu", "x": 155, "y": 90, "parent": "START", "icon": "⚡"},
-		{"id": "usb_hub", "x": 155, "y": 235, "parent": "START", "icon": "🔌"},
-		{"id": "antivirus", "x": 370, "y": 90, "parent": "laptop_cpu", "icon": "🛡️"},
-		{"id": "bruteforce", "x": 370, "y": 235, "parent": "usb_hub", "icon": "🔓"},
+		{"id": "laptop_cpu", "x": 155, "y": 90, "parent": "START", "icon": "[C]"},
+		{"id": "usb_hub", "x": 155, "y": 235, "parent": "START", "icon": "[U]"},
+		{"id": "antivirus", "x": 370, "y": 90, "parent": "laptop_cpu", "icon": "[A]"},
+		{"id": "bruteforce", "x": 370, "y": 235, "parent": "usb_hub", "icon": "[K]"},
 	],
 	"machines": [
-		{"id": "helper_bot", "x": 225, "y": 165, "parent": "START", "icon": "🤖"},
+		{"id": "helper_bot", "x": 225, "y": 165, "parent": "START", "icon": "[B]"},
 	],
 }
 
@@ -362,7 +362,7 @@ func _build_hud() -> void:
 	coin_badge.add_theme_stylebox_override("panel", _style_box(COL_AMBER, COL_GOLD, 16, 2, 2))
 	crow.add_child(coin_badge)
 	var cb_lbl := Label.new()
-	cb_lbl.text = "₿"
+	cb_lbl.text = "B"
 	cb_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cb_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cb_lbl.add_theme_font_size_override("font_size", 18)
@@ -376,7 +376,7 @@ func _build_hud() -> void:
 	crow.add_child(_money_lbl)
 
 	_combo_lbl = Label.new()
-	_combo_lbl.text = "🔥 x1.00"
+	_combo_lbl.text = "COMBO x1.00"
 	_combo_lbl.add_theme_font_size_override("font_size", 15)
 	_combo_lbl.add_theme_color_override("font_color", Color(1.0, 0.62, 0.20))
 	crow.add_child(_combo_lbl)
@@ -398,7 +398,7 @@ func _build_hud() -> void:
 	_quest_panel.add_child(qv)
 
 	_quest_header_lbl = Label.new()
-	_quest_header_lbl.text = "⚡ BITCOIN-JAGD   0/6"
+	_quest_header_lbl.text = "BITCOIN-JAGD   0/6"
 	_quest_header_lbl.add_theme_font_size_override("font_size", 14)
 	_quest_header_lbl.add_theme_color_override("font_color", COL_GOLD)
 	qv.add_child(_quest_header_lbl)
@@ -408,7 +408,7 @@ func _build_hud() -> void:
 	qv.add_child(_quest_steps_box)
 
 	_clue_lbl = Label.new()
-	_clue_lbl.text = "🔍 Spuren (0/3): Finde Archiv-USBs!"
+	_clue_lbl.text = "Spuren (0/3): Finde Archiv-USBs!"
 	_clue_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_clue_lbl.add_theme_font_size_override("font_size", 12)
 	_clue_lbl.add_theme_color_override("font_color", COL_CYAN)
@@ -439,7 +439,7 @@ func _build_hud() -> void:
 	rv.add_theme_constant_override("separation", 4)
 	_radar_panel.add_child(rv)
 	_radar_lbl = Label.new()
-	_radar_lbl.text = "📡 USB-DETEKTOR: Kein Signal"
+	_radar_lbl.text = "USB-DETEKTOR: Kein Signal"
 	_radar_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_radar_lbl.add_theme_font_size_override("font_size", 13)
 	_radar_lbl.add_theme_color_override("font_color", Color(0.45, 1.0, 0.65))
@@ -473,7 +473,7 @@ func _build_hud() -> void:
 	_bot_pill.add_theme_stylebox_override("panel", _style_box(COL_DARK, Color(0.24, 0.86, 0.46, 0.55), 16, 1, 9))
 	tr.add_child(_bot_pill)
 	_bot_rate_lbl = Label.new()
-	_bot_rate_lbl.text = "🤖 Rosti: Inaktiv (Shop [B])"
+	_bot_rate_lbl.text = "Rosti: Parkt (Shop [B])"
 	_bot_rate_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_bot_rate_lbl.add_theme_font_size_override("font_size", 13)
 	_bot_rate_lbl.add_theme_color_override("font_color", Color(0.48, 0.96, 0.64))
@@ -483,7 +483,7 @@ func _build_hud() -> void:
 	trash_pill.add_theme_stylebox_override("panel", _style_box(COL_DARK, Color(0.96, 0.64, 0.14, 0.45), 16, 1, 9))
 	tr.add_child(trash_pill)
 	_trash_left_lbl = Label.new()
-	_trash_left_lbl.text = "🗑️ 0 übrig  •  ⏱️ 00:00"
+	_trash_left_lbl.text = "0 übrig  •  00:00"
 	_trash_left_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_trash_left_lbl.add_theme_font_size_override("font_size", 14)
 	_trash_left_lbl.add_theme_color_override("font_color", Color(0.98, 0.88, 0.66))
@@ -515,7 +515,7 @@ func _build_hud() -> void:
 	_click_hint_lbl.offset_top = -152
 	_click_hint_lbl.offset_bottom = -126
 	_click_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_click_hint_lbl.text = "🖱️ Klicke ins Bild für Maus-Steuerung"
+	_click_hint_lbl.text = "Klicke ins Bild für Maus-Steuerung"
 	_click_hint_lbl.add_theme_font_size_override("font_size", 13)
 	_click_hint_lbl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35, 0.88))
 	_click_hint_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
@@ -586,7 +586,7 @@ func _build_hud() -> void:
 	bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud_root.add_child(bl)
 
-	var icons: Array[String] = ["✋", "🌪️", "📡"]
+	var icons: Array[String] = ["HND", "SAU", "DET"]
 	for i in range(3):
 		var slot_p := PanelContainer.new()
 		slot_p.custom_minimum_size = Vector2(60, 60)
@@ -614,7 +614,7 @@ func _build_hud() -> void:
 		ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		ic.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ic.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		ic.add_theme_font_size_override("font_size", 24)
+		ic.add_theme_font_size_override("font_size", 15)
 		ov.add_child(ic)
 
 		_hotbar_panels.append(slot_p)
@@ -649,7 +649,7 @@ func _build_hud() -> void:
 	_magnet_row.visible = false
 	br.add_child(_magnet_row)
 	_magnet_lbl = Label.new()
-	_magnet_lbl.text = "🧲 Magnet-Puls: bereit"
+	_magnet_lbl.text = "Magnet-Puls: bereit"
 	_magnet_lbl.add_theme_font_size_override("font_size", 13)
 	_magnet_lbl.add_theme_color_override("font_color", COL_GREEN)
 	_magnet_row.add_child(_magnet_lbl)
@@ -662,7 +662,7 @@ func _build_hud() -> void:
 	pv.add_theme_constant_override("separation", 3)
 	pouch_p.add_child(pv)
 	_pouch_lbl = Label.new()
-	_pouch_lbl.text = "💾 USB-Tasche: 0  ·  Laptop 0/1"
+	_pouch_lbl.text = "USB-Tasche: 0  ·  Laptop 0/1"
 	_pouch_lbl.add_theme_font_size_override("font_size", 13)
 	_pouch_lbl.add_theme_color_override("font_color", Color(0.56, 0.98, 0.70))
 	pv.add_child(_pouch_lbl)
@@ -682,7 +682,7 @@ func _build_hud() -> void:
 	tkv.add_theme_constant_override("separation", 3)
 	tank_p.add_child(tkv)
 	_carry_lbl = Label.new()
-	_carry_lbl.text = "🎒 Rucksack: 0 / 3"
+	_carry_lbl.text = "Rucksack: 0 / 3"
 	_carry_lbl.add_theme_font_size_override("font_size", 13)
 	_carry_lbl.add_theme_color_override("font_color", Color.WHITE)
 	tkv.add_child(_carry_lbl)
@@ -735,7 +735,7 @@ func _build_start_overlay() -> void:
 	desc.add_theme_color_override("font_color", Color(0.86, 0.86, 0.84))
 	vb.add_child(desc)
 
-	var solo_btn := _make_btn("🚀 SOLO SCHICHT STARTEN", COL_AMBER, Color(0.08, 0.05, 0.01), 19)
+	var solo_btn := _make_btn("SOLO SCHICHT STARTEN", COL_AMBER, Color(0.08, 0.05, 0.01), 19)
 	solo_btn.custom_minimum_size = Vector2(0, 50)
 	solo_btn.pressed.connect(func():
 		NetworkManager.disconnect_session()
@@ -753,7 +753,7 @@ func _build_start_overlay() -> void:
 	mp_box.add_child(mpv)
 
 	var mph := Label.new()
-	mph.text = "🌐 MULTIPLAYER LOBBY (CO-OP / WETTSUCHE)"
+	mph.text = "MULTIPLAYER LOBBY (CO-OP / WETTSUCHE)"
 	mph.add_theme_font_size_override("font_size", 14)
 	mph.add_theme_color_override("font_color", COL_CYAN)
 	mpv.add_child(mph)
@@ -778,7 +778,7 @@ func _build_start_overlay() -> void:
 	row2.add_theme_constant_override("separation", 10)
 	mpv.add_child(row2)
 
-	var host_btn := _make_btn("📡 RAUM HOSTEN (Port 9080)", Color(0.14, 0.54, 0.30), Color.WHITE, 14)
+	var host_btn := _make_btn("RAUM HOSTEN (Port 9080)", Color(0.14, 0.54, 0.30), Color.WHITE, 14)
 	host_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	host_btn.pressed.connect(func():
 		if NetworkManager.host_game(NetworkManager.DEFAULT_PORT, _start_name_edit.text):
@@ -787,7 +787,7 @@ func _build_start_overlay() -> void:
 	)
 	row2.add_child(host_btn)
 
-	var join_btn := _make_btn("🤝 RAUM BEITRETEN", Color(0.16, 0.44, 0.72), Color.WHITE, 14)
+	var join_btn := _make_btn("RAUM BEITRETEN", Color(0.16, 0.44, 0.72), Color.WHITE, 14)
 	join_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	join_btn.pressed.connect(func():
 		if NetworkManager.join_game(_start_url_edit.text, _start_name_edit.text):
@@ -827,7 +827,7 @@ func _build_shop_overlay() -> void:
 	hdr.add_theme_constant_override("separation", 12)
 	vb.add_child(hdr)
 	var t := Label.new()
-	t.text = "🛠️ SCHROTT-SHOP  —  UPGRADE-BAUM"
+	t.text = "SCHROTT-SHOP  —  UPGRADE-BAUM"
 	t.add_theme_font_size_override("font_size", 23)
 	t.add_theme_color_override("font_color", COL_GOLD)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -848,11 +848,11 @@ func _build_shop_overlay() -> void:
 	tab_row.add_theme_constant_override("separation", 8)
 	vb.add_child(tab_row)
 	var tabs: Array[Array] = [
-		["tools", "🧤 Werkzeuge"],
-		["smelter", "🔥 Ofen"],
-		["laptop", "💻 Laptop & USB"],
-		["machines", "🤖 Automatik"],
-		["multiplayer", "🌐 Multiplayer"],
+		["tools", "Werkzeuge"],
+		["smelter", "Ofen"],
+		["laptop", "Laptop & USB"],
+		["machines", "Automatik"],
+		["multiplayer", "Multiplayer"],
 	]
 	for td in tabs:
 		var tid: String = str(td[0])
@@ -1000,17 +1000,17 @@ func _rebuild_shop_view() -> void:
 	if not _shop_tree_canvas:
 		return
 	var base_labels: Dictionary = {
-		"tools": "🧤 Werkzeuge",
-		"smelter": "🔥 Ofen",
-		"laptop": "💻 Laptop & USB",
-		"machines": "🤖 Automatik",
-		"multiplayer": "🌐 Multiplayer",
+		"tools": "Werkzeuge",
+		"smelter": "Ofen",
+		"laptop": "Laptop & USB",
+		"machines": "Automatik",
+		"multiplayer": "Multiplayer",
 	}
 	for tid_raw in _shop_tab_btns.keys():
 		var tid: String = str(tid_raw)
 		var tb: Button = _shop_tab_btns[tid]
 		var active: bool = (tid == _shop_tab)
-		var dot: String = "  🟠" if _tab_has_affordable(tid) else ""
+		var dot: String = "  [!]" if _tab_has_affordable(tid) else ""
 		tb.text = str(base_labels[tid]) + dot
 		tb.add_theme_stylebox_override("normal", _style_box(COL_AMBER if active else Color(0.13, 0.16, 0.21), Color(1, 1, 1, 0.24), 10, 1, 8))
 		tb.add_theme_color_override("font_color", Color(0.08, 0.05, 0.01) if active else Color.WHITE)
@@ -1699,7 +1699,7 @@ func _rebuild_quest_card() -> void:
 	for s in steps:
 		if bool(s["done"]):
 			done_cnt += 1
-	_quest_header_lbl.text = "⚡ BITCOIN-JAGD   %d/%d" % [done_cnt, steps.size()]
+	_quest_header_lbl.text = "BITCOIN-JAGD   %d/%d" % [done_cnt, steps.size()]
 
 	for c in _quest_steps_box.get_children():
 		c.queue_free()
@@ -1743,19 +1743,19 @@ func _refresh_all() -> void:
 	if not _money_lbl:
 		return
 	_money_lbl.text = "%.2f $" % GameState.money if GameState.money < 10000.0 else GameState.format_money(GameState.money)
-	_combo_lbl.text = "🔥 x%.2f" % GameState.smelter_combo
-	_clue_lbl.text = "🔍 Spuren (%d/3): %s" % [GameState.clues_found, GameState.get_clue_summary()]
+	_combo_lbl.text = "x%.2f" % GameState.smelter_combo
+	_clue_lbl.text = "Spuren (%d/3): %s" % [GameState.clues_found, GameState.get_clue_summary()]
 	_rebuild_quest_card()
 
 	if GameState.get_level("helper_bot") > 0:
-		_bot_rate_lbl.text = "🏭 Rosti Lv%d: +%s / Min" % [GameState.get_level("helper_bot"), GameState.format_money(GameState.bot_income_per_min)]
+		_bot_rate_lbl.text = "Rosti Lv%d: +%s / Min" % [GameState.get_level("helper_bot"), GameState.format_money(GameState.bot_income_per_min)]
 	else:
-		_bot_rate_lbl.text = "🤖 Rosti: Parkt (Shop [B])"
+		_bot_rate_lbl.text = "Rosti: Parkt (Shop [B])"
 
 	var cap: int = GameState.get_current_capacity()
 	var carried: int = GameState.carried_trash.size()
 	var full: bool = (carried >= cap and cap > 0)
-	var tank_word: String = "🌪️ Sauger-Tank" if GameState.active_tool == 1 else "🎒 Rucksack"
+	var tank_word: String = "Sauger-Tank" if GameState.active_tool == 1 else "Rucksack"
 	_carry_lbl.text = "%s: %d / %d" % [tank_word, carried, cap]
 	_carry_lbl.add_theme_color_override("font_color", COL_GOLD if full else Color.WHITE)
 	_carry_bar.value = (float(carried) / float(maxi(1, cap))) * 100.0
@@ -1765,7 +1765,7 @@ func _refresh_all() -> void:
 	for s in GameState.laptop_slots:
 		if bool(s["occupied"]):
 			active_scans += 1
-	_pouch_lbl.text = "💾 USB-Tasche: %d  ·  Laptop %d/%d" % [p_cnt, active_scans, GameState.get_unlocked_usb_ports()]
+	_pouch_lbl.text = "USB-Tasche: %d  ·  Laptop %d/%d" % [p_cnt, active_scans, GameState.get_unlocked_usb_ports()]
 	_pouch_bar.value = clampf(float(p_cnt) * 16.0, 0.0, 100.0)
 
 	# Square Hotbar Styling (amber glowing active slot like the video!)
@@ -1796,15 +1796,15 @@ func _refresh_all() -> void:
 		_hotbar_icons[i].modulate = Color(0.08, 0.05, 0.01) if is_sel else (Color.WHITE if is_un else Color(0.45, 0.48, 0.52, 0.5))
 
 	if _shop_money_lbl:
-		_shop_money_lbl.text = "₿ %s" % GameState.format_money(GameState.money)
+		_shop_money_lbl.text = "%s" % GameState.format_money(GameState.money)
 	if _active_modal == "shop":
 		_rebuild_shop_view()
 
 func _process(dt: float) -> void:
 	if _trash_left_lbl:
-		_trash_left_lbl.text = "🗑️ %d übrig  •  ⏱️ %s" % [GameState.trash_remaining, GameState.format_time(GameState.play_time)]
+		_trash_left_lbl.text = "%d übrig  •  %s" % [GameState.trash_remaining, GameState.format_time(GameState.play_time)]
 	if _combo_lbl:
-		_combo_lbl.text = "🔥 x%.2f" % GameState.smelter_combo
+		_combo_lbl.text = "x%.2f" % GameState.smelter_combo
 
 	if _click_hint_lbl:
 		_click_hint_lbl.visible = (_active_modal == "none" and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED)

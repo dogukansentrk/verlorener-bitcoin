@@ -667,7 +667,7 @@ func _update_laptop_3d_visuals() -> void:
 			if led_mat:
 				led_mat.albedo_color = Color(0.18, 0.26, 0.20)
 				led_mat.emission_enabled = false
-			lines.append("%d: FREI")
+			lines.append("%d: FREI" % (i + 1))
 
 	if not GameState.usb_pouch.is_empty():
 		lines.append("[E] +%d einstecken" % GameState.usb_pouch.size())
